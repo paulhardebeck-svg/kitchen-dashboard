@@ -1,12 +1,7 @@
-import { useEffect, useState } from 'react'
+import useNow from '../hooks/useNow.js'
 
 export default function Header() {
-  const [now, setNow] = useState(() => new Date())
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000)
-    return () => clearInterval(id)
-  }, [])
+  const now = useNow(1000)
 
   const date = now.toLocaleDateString(undefined, {
     weekday: 'long',

@@ -28,11 +28,14 @@ export default function CalendarPanel() {
     <Panel title="Calendar">
       <div className="calendar">
         {isDemo && <span className="calendar-demo-label">Demo calendar</span>}
-        <iframe
-          className="calendar-frame"
-          src={src}
-          title={isDemo ? 'Demo calendar: US holidays' : 'Family calendar'}
-        />
+        {/* Wrapper lets CSS zoom the embed so its small text reads from afar. */}
+        <div className="calendar-frame-wrap">
+          <iframe
+            className="calendar-frame"
+            src={src}
+            title={isDemo ? 'Demo calendar: US holidays' : 'Family calendar'}
+          />
+        </div>
       </div>
     </Panel>
   )

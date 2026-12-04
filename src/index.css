@@ -1,19 +1,43 @@
 /* Sized to be read from ~10 feet away on a wall monitor. */
 :root {
-  --bg: #f6f3ee;
+  /* Day: dark text on light panels, high contrast for reading at a distance. */
+  --bg: #efeae2;
   --panel-bg: #ffffff;
-  --text: #1f1d1a;
-  --muted: #6b665e;
-  --accent: #2f6f5e;
-  --border: #e2ddd4;
+  --text: #12110f;
+  --muted: #47423b;
+  --accent: #1b5a49;
+  --on-accent: #ffffff;
+  --border: #c9c1b4;
+  --done-bg: #e1eee8;
   --radius: 1rem;
   --gap: 1.5rem;
+  /* How much to enlarge the calendar embed's own (small) text. */
+  --calendar-zoom: 1;
+
+  /* Tells the browser to draw built-in controls (checkboxes) to match. */
+  color-scheme: light;
 
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(18px, 1.6vw, 32px);
   line-height: 1.4;
   color: var(--text);
   background: var(--bg);
+  transition:
+    background-color 1s,
+    color 1s;
+}
+
+/* Night (8pm to 6am, set by useNightMode): dim, low-glare colors. */
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --bg: #0b0d0c;
+  --panel-bg: #141816;
+  --text: #c4bfb5;
+  --muted: #8f8a80;
+  --accent: #6a9a8b;
+  --on-accent: #0b0d0c;
+  --border: #2a312d;
+  --done-bg: #1a2420;
 }
 
 * {
@@ -34,6 +58,7 @@ body {
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--gap);
@@ -42,7 +67,7 @@ body {
 .header-date {
   margin: 0;
   font-size: 2rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .header-clock {
@@ -67,6 +92,9 @@ body {
   padding: var(--gap);
   background: var(--panel-bg);
   border: 2px solid var(--border);
+  transition:
+    background-color 1s,
+    border-color 1s;
   border-radius: var(--radius);
 }
 
@@ -86,18 +114,6 @@ body {
   color: var(--muted);
 }
 
-@media (max-width: 900px) {
-  /* Stacked on small screens: let the page scroll instead. */
-  .dashboard {
-    height: auto;
-    min-height: 100vh;
-  }
-
-  .panels {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Calendar */
 .calendar {
   position: relative;
@@ -110,20 +126,38 @@ body {
 .calendar-demo-label {
   align-self: flex-start;
   padding: 0.1rem 0.6rem;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--muted);
   background: var(--bg);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: 999px;
 }
 
-.calendar-frame {
+.calendar-frame-wrap {
+  position: relative;
   flex: 1;
-  width: 100%;
   min-height: 0;
-  border: 0;
+  overflow: hidden;
   border-radius: 0.5rem;
+}
+
+/* Render the embed smaller, then scale it up to fill: same area, bigger text. */
+.calendar-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / var(--calendar-zoom));
+  height: calc(100% / var(--calendar-zoom));
+  border: 0;
+  background: #fff;
+  transform: scale(var(--calendar-zoom));
+  transform-origin: 0 0;
+}
+
+/* Google's embed is always light; invert it at night so it isn't a bright block. */
+:root[data-theme='night'] .calendar-frame {
+  filter: invert(0.88) hue-rotate(180deg);
 }
 
 /* Chores */
@@ -178,12 +212,12 @@ body {
 }
 
 .chore-owner {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
 .chore.done {
-  background: #eef5f2;
+  background: var(--done-bg);
   border-color: var(--accent);
 }
 
@@ -201,6 +235,7 @@ body {
 }
 
 .chore-progress {
+  font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -222,7 +257,7 @@ body {
 .reset-button:active,
 .secondary-button:active:not(:disabled) {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .secondary-button:disabled {
@@ -250,8 +285,13 @@ body {
   padding: 0.3rem 0.7rem;
   font: inherit;
   color: var(--text);
+  background: var(--panel-bg);
   border: 2px solid var(--border);
   border-radius: 0.75rem;
+}
+
+.grocery-input::placeholder {
+  color: var(--muted);
 }
 
 .grocery-input:focus {
@@ -264,7 +304,7 @@ body {
   padding: 0.3rem 1rem;
   font: inherit;
   font-weight: 600;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
   border: 2px solid var(--accent);
   border-radius: 0.75rem;
@@ -304,7 +344,7 @@ body {
 .grocery-item.done {
   color: var(--muted);
   text-decoration: line-through;
-  background: #eef5f2;
+  background: var(--done-bg);
   border-color: var(--accent);
 }
 
@@ -312,4 +352,41 @@ body {
   display: flex;
   justify-content: flex-end;
   margin-top: auto;
+}
+
+/* Screen-size overrides. Kept last so they win over the rules above. */
+/* Wall monitor: enlarge the calendar embed's text. */
+@media (min-width: 1200px) {
+  :root {
+    --calendar-zoom: 1.8;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Stacked on small screens: let the page scroll instead. */
+  :root {
+    --gap: 1rem;
+  }
+
+  .dashboard {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .header-clock {
+    font-size: 2.5rem;
+  }
+
+  .header-date {
+    font-size: 1.6rem;
+  }
+
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Give the calendar a real height once it's no longer stretched by the grid. */
+  .calendar-frame-wrap {
+    min-height: 60vh;
+  }
 }
