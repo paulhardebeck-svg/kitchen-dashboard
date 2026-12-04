@@ -4,7 +4,7 @@ A family dashboard for a wall monitor in the kitchen: calendar, chores and groce
 
 **Live:** https://paulhardebeck-svg.github.io/kitchen-dashboard/
 
-![Kitchen Dashboard on a 1080p screen: date and clock across the top, then Calendar, Chores and Groceries panels](docs/screenshot.png)
+![Kitchen Dashboard in a desktop browser: date and clock across the top, then Calendar, Chores and Groceries panels, with a mic button next to Add](docs/screenshot.png)
 
 ## The problem
 
@@ -60,7 +60,7 @@ The full running log is in [`NOTES.md`](NOTES.md). The highlights:
 - **Night mode had bright white checkboxes.** Browsers draw their own checkboxes; `color-scheme: dark` tells them to draw dark ones.
 - **Deploy warnings about Node 20.** Three GitHub Actions were on an outdated runtime. Bumping them to current versions cleared it.
 - **The calendar couldn't be tested in the cloud.** Claude Code's sandbox can't reach Google, so it tested the calendar's zoom and night colors with a stand-in page and asked for a check in a real browser.
-- **The Chores footer spilled out of its panel** in browser windows shorter than about 1000px (visible in the screenshot above, which was taken before the fix). The grocery list could scroll inside its panel but the chore list couldn't. [#9](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/9) lets it scroll too.
+- **The Chores footer spilled out of its panel** in browser windows shorter than about 1000px. The grocery list could scroll inside its panel but the chore list couldn't. [#9](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/9) lets it scroll too.
 
 ## Privacy
 
