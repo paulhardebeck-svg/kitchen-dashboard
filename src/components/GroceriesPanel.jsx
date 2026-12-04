@@ -1,15 +1,10 @@
 import Panel from './Panel.jsx'
-
-const PLACEHOLDER_GROCERIES = ['Milk', 'Eggs', 'Bread', 'Cat food']
+import GroceryList from './GroceryList.jsx'
 
 export default function GroceriesPanel() {
   return (
     <Panel title="Groceries">
-      <ul className="list">
-        {PLACEHOLDER_GROCERIES.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      <GroceryList />
     </Panel>
   )
 }
