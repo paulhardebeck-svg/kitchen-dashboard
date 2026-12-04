@@ -1,6 +1,6 @@
 # Kitchen Dashboard
 
-A React + Vite (JavaScript) family dashboard for a kitchen wall monitor. See `brief` for scope.
+A React + Vite (JavaScript) family dashboard for a kitchen wall monitor. See `BRIEF.md` for scope.
 
 ## Conventions
 

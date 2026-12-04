@@ -31,7 +31,7 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 
 ## How it was built
 
-**Brief first.** Before any code, I wrote a [one-page brief](brief): the problem, the users, what's in v1, what's out, and what "done" means. Every PR was checked against it.
+**Brief first.** Before any code, I wrote a [one-page brief](BRIEF.md): the problem, the users, what's in v1, what's out, and what "done" means. Every PR was checked against it.
 
 **One PR per feature.** Each feature went on its own branch, got a PR with a summary and test notes, and was merged before the next one started:
 
