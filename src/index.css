@@ -28,7 +28,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--gap);
-  min-height: 100vh;
+  height: 100vh;
   padding: var(--gap);
 }
 
@@ -54,13 +54,15 @@ body {
 
 .panels {
   flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--gap);
 }
 
 .panel {
   display: flex;
+  min-height: 0;
   flex-direction: column;
   padding: var(--gap);
   background: var(--panel-bg);
@@ -76,6 +78,7 @@ body {
 
 .panel-body {
   flex: 1;
+  min-height: 0;
 }
 
 .placeholder {
@@ -83,17 +86,13 @@ body {
   color: var(--muted);
 }
 
-.list {
-  margin: 0;
-  padding-left: 1.2em;
-}
-
-.list li {
-  padding: 0.35em 0;
-  font-size: 1.2rem;
-}
-
 @media (max-width: 900px) {
+  /* Stacked on small screens: let the page scroll instead. */
+  .dashboard {
+    height: auto;
+    min-height: 100vh;
+  }
+
   .panels {
     grid-template-columns: 1fr;
   }
@@ -178,7 +177,8 @@ body {
   white-space: nowrap;
 }
 
-.reset-button {
+.reset-button,
+.secondary-button {
   min-height: 2.5rem;
   padding: 0.3rem 1rem;
   white-space: nowrap;
@@ -191,7 +191,97 @@ body {
   cursor: pointer;
 }
 
-.reset-button:active {
+.reset-button:active,
+.secondary-button:active:not(:disabled) {
   background: var(--accent);
   color: #fff;
+}
+
+.secondary-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Groceries */
+.grocery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.grocery-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.grocery-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.grocery-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.add-button {
+  min-height: 2.5rem;
+  padding: 0.3rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.grocery-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.grocery-item {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.8rem;
+  font: inherit;
+  font-size: 1.1rem;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.grocery-item:active {
+  background: var(--bg);
+}
+
+.grocery-item.done {
+  color: var(--muted);
+  text-decoration: line-through;
+  background: #eef5f2;
+  border-color: var(--accent);
+}
+
+.grocery-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
 }

@@ -1,25 +1,11 @@
-import { useEffect, useState } from 'react'
-
-const STORAGE_KEY = 'kitchen-dashboard:chores-checked'
-
-// Read saved checks once, on first render. Bad or missing data starts empty.
-function loadChecked() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    return saved && typeof saved === 'object' ? saved : {}
-  } catch {
-    return {}
-  }
-}
+import useLocalStorage from '../hooks/useLocalStorage.js'
 
 export default function ChoreList({ chores }) {
-  // { [choreId]: true } for each chore that is done.
-  const [checked, setChecked] = useState(loadChecked)
-
-  // Persist every change so a refresh keeps it.
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(checked))
-  }, [checked])
+  // { [choreId]: true } for each chore that is done, saved across refreshes.
+  const [checked, setChecked] = useLocalStorage(
+    'kitchen-dashboard:chores-checked',
+    {},
+  )
 
   function toggle(id) {
     setChecked((prev) => ({ ...prev, [id]: !prev[id] }))
