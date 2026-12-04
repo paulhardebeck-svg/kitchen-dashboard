@@ -26,9 +26,13 @@ export default function GroceryList() {
   const [notice, setNotice] = useState(null)
 
   const speech = useSpeechRecognition({
-    onResult: (heard) => {
+    // One segment per pause; each may still hold "milk and eggs".
+    onResult: (segments) => {
       setNotice(null)
-      setReview({ heard, plan: planAdditions(splitSpokenItems(heard), items) })
+      setReview({
+        heard: segments.join(', '),
+        plan: planAdditions(segments.flatMap(splitSpokenItems), items),
+      })
     },
   })
 

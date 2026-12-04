@@ -27,3 +27,6 @@ One line each time something breaks or Claude Code does something unexpected. Ne
 - A one-off test of voice input silently used Chromium's real recognizer instead of the scripted fake: Chromium now has the standard unprefixed `SpeechRecognition`, and the hook prefers it over `webkitSpeechRecognition`.
 - Playwright's fake clock froze the 1s night-mode color fade halfway, so a night screenshot looked broken (light panels on black). Test artifact, not an app bug.
 - First real voice test in Chrome: the list got one item, "Milk eggs bread". Chrome returned no commas and there was no "and" to split on.
+- Fix for "Milk eggs bread": voice input now keeps listening across pauses and makes each pause a separate item ("milk … eggs … bread"), stopping after 2s of quiet. Saying it all in one breath with no "and" is still one item.
+- Android Chrome is known to repeat the whole phrase so far in each chunk ("milk", "milk eggs", "milk eggs bread"); voice input keeps only the new words. A first version matched part-words, so "cheese" then "cheesecake" became "Cheese" + "cake". It now matches whole words only.
+- In keep-listening mode Chrome can report "no-speech" after a long quiet stretch even when words were heard earlier; voice input now keeps those words instead of showing an error.
