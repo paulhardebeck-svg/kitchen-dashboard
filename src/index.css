@@ -169,12 +169,21 @@ body {
 }
 
 .chores {
+  /* Scroll inside the panel when space is short, keeping the footer visible. */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+}
+
+/* Keep rows at full height inside the scrolling list. */
+.chores > li {
+  flex-shrink: 0;
 }
 
 /* The whole row is the tap target, not just the box. */
