@@ -21,3 +21,8 @@ One line each time something breaks or Claude Code does something unexpected. Ne
 - Claude Code used a sub-agent to read the GitHub releases pages before bumping action versions, since it couldn't query other repos directly.
 - The live demo calendar shows times in UTC. The embed URL has no `ctz` (time zone) parameter.
 - In a 1892×952 browser window (1080p minus toolbars) the Chores footer ("0 of 4 done", "Reset week") hung 53px below the panel; the chore list couldn't scroll like the grocery list. Fixed in PR #9 by letting it scroll inside the panel.
+- Voice groceries use the browser's Web Speech API. Chrome, Edge and Safari support it; Firefox doesn't, so the mic button is hidden there and typing still works. It needs HTTPS (GitHub Pages is), asks for mic permission the first time, and Chrome sends the audio to Google to transcribe, so it also needs internet.
+- Speech recognition rarely adds commas, so saying "milk, eggs and bread" usually arrives as "milk eggs and bread" → "Milk eggs" + "Bread". Saying "and" between every item works ("milk and eggs and bread"). "Mac and cheese" splits into two items.
+- Headless Chromium's built-in speech recognizer never reports an end or an error, so the mic sat on "Listening…" forever. Added a safety stop: 15s max per session, 2s after tapping stop.
+- A one-off test of voice input silently used Chromium's real recognizer instead of the scripted fake: Chromium now has the standard unprefixed `SpeechRecognition`, and the hook prefers it over `webkitSpeechRecognition`.
+- Playwright's fake clock froze the 1s night-mode color fade halfway, so a night screenshot looked broken (light panels on black). Test artifact, not an app bug.

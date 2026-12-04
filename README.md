@@ -18,6 +18,7 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 - **Calendar:** a Google Calendar embed, enlarged so its text reads from a distance. Shows a demo calendar until a real one is configured (see [Privacy](#privacy)).
 - **Chores:** big tap-anywhere rows with an owner on each chore, a "1 of 4 done" count and a **Reset week** button.
 - **Groceries:** type and press Enter (or **Add**), tap an item to cross it off, **Clear checked** to remove what's bought.
+- **Voice groceries:** tap the mic and say "milk and eggs and bread" to add three items. It shows what it heard before adding and skips anything already listed. Uses the browser's built-in speech recognition (Chrome, Edge, Safari); hidden where unsupported.
 - **Night mode:** from 8pm to 6am the colors dim to a dark, low-glare theme, calendar included.
 - **Saved in the browser:** chore checks and the grocery list survive a refresh (`localStorage`).
 - **Works on a phone too:** panels stack and the page scrolls.
