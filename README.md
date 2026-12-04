@@ -1,0 +1,93 @@
+# Kitchen Dashboard
+
+A family dashboard for a wall monitor in the kitchen: calendar, chores and groceries on one screen, readable from across the room.
+
+**Live:** https://paulhardebeck-svg.github.io/kitchen-dashboard/
+
+![Kitchen Dashboard on a 1080p screen: date and clock across the top, then Calendar, Chores and Groceries panels](docs/screenshot.png)
+
+## The problem
+
+Our family's calendar, chores and grocery needs lived in three places, and nobody checked them. This puts all three on one screen in the kitchen, where everyone already is.
+
+It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's done when it runs on GitHub Pages, reads from 10 feet away, and Kate can check off a chore without help.
+
+## What it does
+
+- **Header:** today's date and a live clock.
+- **Calendar:** a Google Calendar embed, enlarged so its text reads from a distance. Shows a demo calendar until a real one is configured (see [Privacy](#privacy)).
+- **Chores:** big tap-anywhere rows with an owner on each chore, a "1 of 4 done" count and a **Reset week** button.
+- **Groceries:** type and press Enter (or **Add**), tap an item to cross it off, **Clear checked** to remove what's bought.
+- **Night mode:** from 8pm to 6am the colors dim to a dark, low-glare theme, calendar included.
+- **Saved in the browser:** chore checks and the grocery list survive a refresh (`localStorage`).
+- **Works on a phone too:** panels stack and the page scrolls.
+
+## Stack
+
+- **React 19 + Vite 8**, plain JavaScript, plain CSS. No UI libraries.
+- **`localStorage`** for data, through one small `useLocalStorage` hook.
+- **Claude Code** wrote the code, opened every PR and checked layouts with headless-browser screenshots.
+- **GitHub Actions + GitHub Pages** build and publish the site on every push to `main`.
+
+## How it was built
+
+**Brief first.** Before any code, I wrote a [one-page brief](brief): the problem, the users, what's in v1, what's out, and what "done" means. Every PR was checked against it.
+
+**One PR per feature.** Each feature went on its own branch, got a PR with a summary and test notes, and was merged before the next one started:
+
+| PR | Feature |
+|---|---|
+| [#1](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/1) | Scaffold: React + Vite, 3-panel layout, live clock, `CLAUDE.md` conventions |
+| [#2](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/2) | Chore list with saved checks and weekly reset |
+| [#3](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/3) | Grocery list, plus a reusable `useLocalStorage` hook |
+| [#4](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/4) | Calendar embed from an env variable, with demo fallback |
+| [#5](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/5) | Deploy to GitHub Pages with GitHub Actions |
+| [#6](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/6) | Polish: 10-foot type, high contrast, night mode, phone layout |
+| [#7](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/7) | Bump GitHub Actions to current versions |
+
+**Conventions** live in [`CLAUDE.md`](CLAUDE.md), which Claude Code reads every session: plain CSS, one component per file in `src/components`, small commits, no secrets in code.
+
+## What broke and how it was fixed
+
+The full running log is in [`NOTES.md`](NOTES.md). The highlights:
+
+- **The layout kept overflowing the screen.** First the chores pushed "Reset week" off the bottom, then a long grocery list stretched the page, then one column squeezed another. The fixes: lock the dashboard to the screen height, let lists scroll inside their panels, and use `minmax(0, 1fr)` so grid columns can't grow past their share.
+- **The phone layout broke in two ways.** The calendar collapsed to nothing because a phone-only CSS rule came *before* the general rule it was meant to override. And the page was wider than the phone. Moving screen-size rules to the end of the CSS, plus `minmax(0, 1fr)` again, fixed both.
+- **The first deploy failed.** The workflow was fine, but GitHub Pages wasn't switched on. One setting (Settings → Pages → Source: **GitHub Actions**) and a re-run fixed it.
+- **Night mode had bright white checkboxes.** Browsers draw their own checkboxes; `color-scheme: dark` tells them to draw dark ones.
+- **Deploy warnings about Node 20.** Three GitHub Actions were on an outdated runtime. Bumping them to current versions cleared it.
+- **The calendar couldn't be tested in the cloud.** Claude Code's sandbox can't reach Google, so it tested the calendar's zoom and night colors with a stand-in page and asked for a check in a real browser.
+- **Still open:** in a browser window shorter than about 1000px, the Chores footer spills below its panel (visible in the screenshot above). The wall monitor in full screen is fine; the fix is to let the chore list scroll like the grocery list does.
+
+## Privacy
+
+**The real calendar address never gets committed.** The app reads it from `VITE_CALENDAR_EMBED_URL`:
+
+- On a computer, it goes in `.env.local`, which is in `.gitignore`. [`.env.example`](.env.example) shows the variable with no value.
+- For the live site, it can go in a GitHub repository variable (Settings → Secrets and variables → Actions → Variables), which the deploy workflow reads at build time.
+
+**Demo mode.** If the variable isn't set, the panel shows Google's public US holidays calendar with a "Demo calendar" label. The site never shows an empty panel, and nobody has to share a real calendar to try it.
+
+**One catch:** Vite compiles `VITE_` values into the published JavaScript, so anyone who opens the live site can find the calendar address. Keeping it out of git is not the same as keeping it secret. That's why the real family calendar waits for v2's Google sign-in.
+
+Chores and groceries never leave the browser. There's no server and no account.
+
+## Coming in v2
+
+- **Google sign-in**, so the real family calendar can show without making it public or putting its address in the site.
+- **Google Sheets sync**, so chores and groceries are shared across the wall monitor and everyone's phones instead of living in one browser.
+- **Kroger cart**, to send the grocery list straight to an online order.
+
+## Run it locally
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Then open http://localhost:5173/kitchen-dashboard/. To use a real calendar, copy `.env.example` to `.env.local`, paste a Google Calendar embed URL, and restart `npm run dev`.
+
+Other commands: `npm run build` (production build to `dist/`), `npm run lint`.
