@@ -27,6 +27,7 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 
 - **React 19 + Vite 8**, plain JavaScript, plain CSS. No UI libraries.
 - **`localStorage`** for data, through one small `useLocalStorage` hook.
+- **Web Speech API** (the browser's built-in speech recognition) for voice groceries, through a `useSpeechRecognition` hook. No libraries or API keys. Works in Chrome, Edge and Safari; the mic is hidden in Firefox.
 - **Claude Code** wrote the code, opened every PR and checked layouts with headless-browser screenshots.
 - **GitHub Actions + GitHub Pages** build and publish the site on every push to `main`.
 
