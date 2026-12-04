@@ -20,4 +20,4 @@ One line each time something breaks or Claude Code does something unexpected. Ne
 - Calendar text was still small next to the rest of the page at 1.5× zoom; raised to 1.8×.
 - Claude Code used a sub-agent to read the GitHub releases pages before bumping action versions, since it couldn't query other repos directly.
 - The live demo calendar shows times in UTC. The embed URL has no `ctz` (time zone) parameter.
-- OPEN: in a 1892×952 browser window (1080p minus toolbars) the Chores footer ("0 of 4 done", "Reset week") hangs 53px below the panel. The chore list can't scroll like the grocery list can.
+- In a 1892×952 browser window (1080p minus toolbars) the Chores footer ("0 of 4 done", "Reset week") hung 53px below the panel; the chore list couldn't scroll like the grocery list. Fixed in PR #9 by letting it scroll inside the panel.

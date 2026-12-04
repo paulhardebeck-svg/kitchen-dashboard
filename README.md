@@ -44,6 +44,8 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 | [#5](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/5) | Deploy to GitHub Pages with GitHub Actions |
 | [#6](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/6) | Polish: 10-foot type, high contrast, night mode, phone layout |
 | [#7](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/7) | Bump GitHub Actions to current versions |
+| [#8](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/8) | This README and the `NOTES.md` log |
+| [#9](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/9) | Fix the Chores footer on shorter screens |
 
 **Conventions** live in [`CLAUDE.md`](CLAUDE.md), which Claude Code reads every session: plain CSS, one component per file in `src/components`, small commits, no secrets in code.
 
@@ -57,7 +59,7 @@ The full running log is in [`NOTES.md`](NOTES.md). The highlights:
 - **Night mode had bright white checkboxes.** Browsers draw their own checkboxes; `color-scheme: dark` tells them to draw dark ones.
 - **Deploy warnings about Node 20.** Three GitHub Actions were on an outdated runtime. Bumping them to current versions cleared it.
 - **The calendar couldn't be tested in the cloud.** Claude Code's sandbox can't reach Google, so it tested the calendar's zoom and night colors with a stand-in page and asked for a check in a real browser.
-- **Still open:** in a browser window shorter than about 1000px, the Chores footer spills below its panel (visible in the screenshot above). The wall monitor in full screen is fine; the fix is to let the chore list scroll like the grocery list does.
+- **The Chores footer spilled out of its panel** in browser windows shorter than about 1000px (visible in the screenshot above, which was taken before the fix). The grocery list could scroll inside its panel but the chore list couldn't. [#9](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/9) lets it scroll too.
 
 ## Privacy
 
