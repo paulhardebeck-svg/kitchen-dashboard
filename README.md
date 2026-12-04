@@ -47,6 +47,11 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 | [#7](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/7) | Bump GitHub Actions to current versions |
 | [#8](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/8) | This README and the `NOTES.md` log |
 | [#9](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/9) | Fix the Chores footer on shorter screens |
+| [#10](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/10) | Rename `brief` to `BRIEF.md` |
+| [#11](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/11) | Voice input for groceries, plus a reusable `useSpeechRecognition` hook |
+| [#12](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/12) | Update the README screenshot |
+| [#13](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/13) | Voice groceries: split items on pauses |
+| [#14](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/14) | Log the real-speech check of pause splitting |
 
 **Conventions** live in [`CLAUDE.md`](CLAUDE.md), which Claude Code reads every session: plain CSS, one component per file in `src/components`, small commits, no secrets in code.
 
@@ -61,6 +66,7 @@ The full running log is in [`NOTES.md`](NOTES.md). The highlights:
 - **Deploy warnings about Node 20.** Three GitHub Actions were on an outdated runtime. Bumping them to current versions cleared it.
 - **The calendar couldn't be tested in the cloud.** Claude Code's sandbox can't reach Google, so it tested the calendar's zoom and night colors with a stand-in page and asked for a check in a real browser.
 - **The Chores footer spilled out of its panel** in browser windows shorter than about 1000px. The grocery list could scroll inside its panel but the chore list couldn't. [#9](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/9) lets it scroll too.
+- **Voice input turned "milk eggs bread" into one item.** The first real test in Chrome added a single grocery item, because speech recognition returns words without commas and there was no "and" to split on. [#13](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/13) keeps the mic listening across pauses and makes each pause its own item, stopping 2 seconds after the last word. Along the way: Android Chrome repeats the whole phrase in each chunk, so only new words are kept (whole words only, after "cheesecake" briefly became "Cheese" + "cake"). And Chrome can report "no speech" after a long pause, so words heard earlier are no longer thrown away. Confirmed with real speech: "milk … eggs … bread" adds three items.
 
 ## Privacy
 
