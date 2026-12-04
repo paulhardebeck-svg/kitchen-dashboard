@@ -1,23 +1,72 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import useLocalStorage from '../hooks/useLocalStorage.js'
+import useSpeechRecognition from '../hooks/useSpeechRecognition.js'
+import MicButton from './MicButton.jsx'
+import VoiceStatus from './VoiceStatus.jsx'
+import {
+  applyPlan,
+  describePlan,
+  planAdditions,
+  splitSpokenItems,
+} from '../utils/groceryItems.js'
 
-function newId() {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
-}
+// How long to show what voice input heard before adding it.
+const REVIEW_MS = 2500
+// How long a result message ("Added Eggs and Bread.") stays up.
+const NOTICE_MS = 4000
 
 export default function GroceryList() {
   // [{ id, name, checked }], saved across refreshes.
   const [items, setItems] = useLocalStorage('kitchen-dashboard:groceries', [])
   // What's typed in the box. Not saved: it's only a draft.
   const [draft, setDraft] = useState('')
+  // Voice result waiting to be added: { heard, plan }.
+  const [review, setReview] = useState(null)
+  // Short message after adding, e.g. "Milk is already on the list."
+  const [notice, setNotice] = useState(null)
+
+  const speech = useSpeechRecognition({
+    onResult: (heard) => {
+      setNotice(null)
+      setReview({ heard, plan: planAdditions(splitSpokenItems(heard), items) })
+    },
+  })
+
+  // After a short pause to spot mistakes, add what was heard.
+  useEffect(() => {
+    if (!review) return
+    const id = setTimeout(() => {
+      setItems((prev) => applyPlan(prev, review.plan))
+      setNotice(describePlan(review.plan))
+      setReview(null)
+    }, REVIEW_MS)
+    return () => clearTimeout(id)
+  }, [review, setItems])
+
+  useEffect(() => {
+    if (!notice) return
+    const id = setTimeout(() => setNotice(null), NOTICE_MS)
+    return () => clearTimeout(id)
+  }, [notice])
 
   // A form submit fires for both the Add button and the Enter key.
   function addItem(event) {
     event.preventDefault()
     const name = draft.trim()
     if (!name) return
-    setItems((prev) => [...prev, { id: newId(), name, checked: false }])
+    const plan = planAdditions([name], items)
+    setItems((prev) => applyPlan(prev, plan))
+    setNotice(plan.skip.length ? describePlan(plan) : null)
     setDraft('')
+  }
+
+  function toggleListening() {
+    if (speech.listening) {
+      speech.stop()
+    } else {
+      setNotice(null)
+      speech.start()
+    }
   }
 
   function toggle(id) {
@@ -40,7 +89,7 @@ export default function GroceryList() {
         <input
           type="text"
           className="grocery-input"
-          placeholder="Add an item"
+          placeholder="Add item"
           aria-label="New grocery item"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
@@ -48,7 +97,24 @@ export default function GroceryList() {
         <button type="submit" className="add-button">
           Add
         </button>
+        {/* Hidden entirely where the browser can't do speech (Firefox). */}
+        {speech.supported && (
+          <MicButton
+            listening={speech.listening}
+            disabled={Boolean(review)}
+            onClick={toggleListening}
+          />
+        )}
       </form>
+
+      <VoiceStatus
+        listening={speech.listening}
+        interim={speech.interim}
+        review={review}
+        error={speech.error}
+        notice={notice}
+        onCancel={() => setReview(null)}
+      />
 
       {items.length === 0 ? (
         <p className="placeholder">The list is empty.</p>
