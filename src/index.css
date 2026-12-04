@@ -55,7 +55,7 @@ body {
 .panels {
   flex: 1;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr;
   gap: var(--gap);
 }
 
@@ -69,7 +69,7 @@ body {
 }
 
 .panel-title {
-  margin: 0 0 1rem;
+  margin: 0 0 0.6rem;
   font-size: 1.5rem;
   color: var(--accent);
 }
@@ -97,4 +97,101 @@ body {
   .panels {
     grid-template-columns: 1fr;
   }
+}
+
+/* Chores */
+.chore-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.chores {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* The whole row is the tap target, not just the box. */
+.chore {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.9rem;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chore:active {
+  background: var(--bg);
+}
+
+.chore-check {
+  grid-row: span 2;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.chore-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.chore-owner {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.chore.done {
+  background: #eef5f2;
+  border-color: var(--accent);
+}
+
+.chore.done .chore-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.chore-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.chore-progress {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.reset-button {
+  min-height: 2.5rem;
+  padding: 0.3rem 1rem;
+  white-space: nowrap;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.reset-button:active {
+  background: var(--accent);
+  color: #fff;
 }
