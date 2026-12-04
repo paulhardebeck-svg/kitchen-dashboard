@@ -26,3 +26,4 @@ One line each time something breaks or Claude Code does something unexpected. Ne
 - Headless Chromium's built-in speech recognizer never reports an end or an error, so the mic sat on "Listening…" forever. Added a safety stop: 15s max per session, 2s after tapping stop.
 - A one-off test of voice input silently used Chromium's real recognizer instead of the scripted fake: Chromium now has the standard unprefixed `SpeechRecognition`, and the hook prefers it over `webkitSpeechRecognition`.
 - Playwright's fake clock froze the 1s night-mode color fade halfway, so a night screenshot looked broken (light panels on black). Test artifact, not an app bug.
+- First real voice test in Chrome: the list got one item, "Milk eggs bread". Chrome returned no commas and there was no "and" to split on.
