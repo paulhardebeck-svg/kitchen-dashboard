@@ -2,7 +2,7 @@
 
 One line each time something breaks or Claude Code does something unexpected. Newest at the bottom.
 
-- Asked Claude Code to read `BRIEF.md`; the file is actually `brief` (no extension). It read that instead and said so.
+- Asked Claude Code to read `BRIEF.md`; the file is actually `brief` (no extension). It read that instead and said so. Renamed to `BRIEF.md` later to match.
 - Vite's scaffolder won't write into a non-empty folder, so Claude Code generated the app in a scratch folder and copied it in.
 - The Vite template now ships with oxlint, not ESLint. `npm run lint` runs oxlint.
 - First push failed with HTTP 403: the Claude GitHub app had no access to the repo. Reconnecting GitHub in claude.ai fixed it.
