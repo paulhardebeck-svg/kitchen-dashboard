@@ -30,3 +30,4 @@ One line each time something breaks or Claude Code does something unexpected. Ne
 - Fix for "Milk eggs bread": voice input now keeps listening across pauses and makes each pause a separate item ("milk … eggs … bread"), stopping after 2s of quiet. Saying it all in one breath with no "and" is still one item.
 - Android Chrome is known to repeat the whole phrase so far in each chunk ("milk", "milk eggs", "milk eggs bread"); voice input keeps only the new words. A first version matched part-words, so "cheese" then "cheesecake" became "Cheese" + "cake". It now matches whole words only.
 - In keep-listening mode Chrome can report "no-speech" after a long quiet stretch even when words were heard earlier; voice input now keeps those words instead of showing an error.
+- Confirmed with real speech in Chrome: "milk … eggs … bread" with pauses between items added three separate items. Pause splitting works outside the test sandbox.
