@@ -1,0 +1,100 @@
+/* Sized to be read from ~10 feet away on a wall monitor. */
+:root {
+  --bg: #f6f3ee;
+  --panel-bg: #ffffff;
+  --text: #1f1d1a;
+  --muted: #6b665e;
+  --accent: #2f6f5e;
+  --border: #e2ddd4;
+  --radius: 1rem;
+  --gap: 1.5rem;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: clamp(18px, 1.6vw, 32px);
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-height: 100vh;
+  padding: var(--gap);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+
+.header-date {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.header-clock {
+  font-size: 3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.panels {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--gap);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: var(--gap);
+  background: var(--panel-bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.panel-title {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.panel-body {
+  flex: 1;
+}
+
+.placeholder {
+  margin: 0;
+  color: var(--muted);
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.list li {
+  padding: 0.35em 0;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+}
