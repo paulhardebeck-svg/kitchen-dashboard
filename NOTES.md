@@ -34,3 +34,5 @@ One line each time something breaks or Claude Code does something unexpected. Ne
 - Weather comes from Open-Meteo (free, no key), refreshed every 15 minutes. Open-Meteo is blocked in Claude Code's sandbox like Google, so tests answered its requests with canned responses, including errors, broken data and no reply.
 - Negative temperatures showed as "- 4°" with a gap: the font's fixed-width digits make a hyphen as wide as a number. A real minus sign (−) fixed it, and also stops -0.3 showing as "-0°".
 - Weather beside the clock made the header too wide for phones, so the clock wrapped to "10:30 / AM" and the page quietly widened. Smaller phone sizes and nowrap fixed it; on a 320px phone the weather moves above the clock.
+- Tonight's dinner: the header had only ~290px free beside the weather at 1080p (~210px at 1366x768), too little for a meal name read from 10 feet, so it went in a strip above Groceries instead.
+- The first dinner strip let a long meal name run to 3 lines in big type, which squeezed the grocery list down to about one visible row. Smaller text and a 2-line cap fixed it; Groceries still shows about 2½ rows instead of 4 before scrolling.
