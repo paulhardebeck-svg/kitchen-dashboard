@@ -1,4 +1,5 @@
 import useNow from '../hooks/useNow.js'
+import Weather from './Weather.jsx'
 
 export default function Header() {
   const now = useNow(1000)
@@ -16,9 +17,12 @@ export default function Header() {
   return (
     <header className="header">
       <h1 className="header-date">{date}</h1>
-      <time className="header-clock" dateTime={now.toISOString()}>
-        {time}
-      </time>
+      <div className="header-right">
+        <Weather />
+        <time className="header-clock" dateTime={now.toISOString()}>
+          {time}
+        </time>
+      </div>
     </header>
   )
 }

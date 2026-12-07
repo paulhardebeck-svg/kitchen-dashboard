@@ -10,6 +10,13 @@
   --border: #c9c1b4;
   --done-bg: #e1eee8;
   --alert: #a3261d;
+  /* Weather icon colors */
+  --wx-sun: #b86e00;
+  --wx-moon: #6b6455;
+  --wx-cloud: #7f786e;
+  --wx-rain: #2864a8;
+  --wx-snow: #4f86c2;
+  --wx-bolt: #a86500;
   --radius: 1rem;
   --gap: 1.5rem;
   /* How much to enlarge the calendar embed's own (small) text. */
@@ -40,6 +47,12 @@
   --border: #2a312d;
   --done-bg: #1a2420;
   --alert: #e08a80;
+  --wx-sun: #a8874c;
+  --wx-moon: #b9b29c;
+  --wx-cloud: #6c7570;
+  --wx-rain: #6f9bd0;
+  --wx-snow: #8ea7c4;
+  --wx-bolt: #a8874c;
 }
 
 * {
@@ -61,7 +74,7 @@ body {
 .header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--gap);
 }
@@ -75,8 +88,78 @@ body {
 .header-clock {
   font-size: 3rem;
   font-weight: 700;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
+}
+
+.header-right {
+  display: flex;
+  flex-wrap: wrap; /* on very narrow phones, weather sits above the clock */
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Weather: icon + temperature, sized to sit beside the clock. */
+.weather {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.weather-icon {
+  width: 1.3em;
+  height: 1.3em;
+  flex-shrink: 0;
+}
+
+.wx-sun circle,
+.wx-moon {
+  stroke: none;
+}
+
+.wx-sun circle {
+  fill: var(--wx-sun);
+}
+
+.wx-sun line {
+  stroke: var(--wx-sun);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.wx-moon {
+  fill: var(--wx-moon);
+}
+
+.wx-cloud {
+  fill: var(--wx-cloud);
+}
+
+.wx-rain line {
+  stroke: var(--wx-rain);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.wx-snow circle {
+  fill: var(--wx-snow);
+}
+
+.wx-bolt {
+  fill: var(--wx-bolt);
+}
+
+.wx-fog line {
+  stroke: var(--wx-cloud);
+  stroke-width: 4;
+  stroke-linecap: round;
 }
 
 .panels {
@@ -500,7 +583,15 @@ body {
   }
 
   .header-clock {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
+  }
+
+  .weather {
+    font-size: 1.75rem;
+  }
+
+  .header-right {
+    gap: 1rem;
   }
 
   .header-date {

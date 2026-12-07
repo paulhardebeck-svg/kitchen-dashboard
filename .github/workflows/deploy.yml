@@ -36,6 +36,9 @@ jobs:
           # (Settings → Secrets and variables → Actions → Variables).
           # Unset means the calendar shows the US holidays demo.
           VITE_CALENDAR_EMBED_URL: ${{ vars.VITE_CALENDAR_EMBED_URL }}
+          # Optional weather location; unset means Denver.
+          VITE_WEATHER_LAT: ${{ vars.VITE_WEATHER_LAT }}
+          VITE_WEATHER_LON: ${{ vars.VITE_WEATHER_LON }}
 
       - uses: actions/configure-pages@v6
 
