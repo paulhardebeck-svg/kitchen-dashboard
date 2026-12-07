@@ -14,7 +14,7 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 
 ## What it does
 
-- **Header:** today's date and a live clock.
+- **Header:** today's date, a live clock, and the current temperature (°F) with a weather icon: sun or moon, partly cloudy, cloud, rain, snow, storm or fog.
 - **Calendar:** a Google Calendar embed, enlarged so its text reads from a distance. Shows a demo calendar until a real one is configured (see [Privacy](#privacy)).
 - **Chores:** big tap-anywhere rows with an owner on each chore, a "1 of 4 done" count and a **Reset week** button.
 - **Groceries:** type and press Enter (or **Add**), tap an item to cross it off, **Clear checked** to remove what's bought.
@@ -27,6 +27,7 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 
 - **React 19 + Vite 8**, plain JavaScript, plain CSS. No UI libraries.
 - **`localStorage`** for data, through one small `useLocalStorage` hook.
+- **[Open-Meteo](https://open-meteo.com/)** for weather: free, no API key. The browser fetches the current temperature and conditions on load and **every 15 minutes**, through a `useWeather` hook. If a fetch fails, the last reading stays on screen.
 - **Web Speech API** (the browser's built-in speech recognition) for voice groceries, through a `useSpeechRecognition` hook. No libraries or API keys. Works in Chrome, Edge and Safari; the mic is hidden in Firefox.
 - **Claude Code** wrote the code, opened every PR and checked layouts with headless-browser screenshots.
 - **GitHub Actions + GitHub Pages** build and publish the site on every push to `main`.
@@ -80,6 +81,8 @@ The full running log is in [`NOTES.md`](NOTES.md). The highlights:
 
 **One catch:** Vite compiles `VITE_` values into the published JavaScript, so anyone who opens the live site can find the calendar address. Keeping it out of git is not the same as keeping it secret. That's why the real family calendar waits for v2's Google sign-in.
 
+**Weather location.** The weather uses `VITE_WEATHER_LAT` and `VITE_WEATHER_LON` (Denver if unset), set the same way as the calendar address. Like any `VITE_` value they're readable in the live site, so use a rounded location: two decimal places is about 1 km. The browser sends those coordinates to Open-Meteo each time it checks the weather.
+
 Chores and groceries never leave the browser. There's no server and no account.
 
 ## Coming in v2
@@ -98,6 +101,6 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173/kitchen-dashboard/. To use a real calendar, copy `.env.example` to `.env.local`, paste a Google Calendar embed URL, and restart `npm run dev`.
+Then open http://localhost:5173/kitchen-dashboard/. To use a real calendar or your own weather location, copy `.env.example` to `.env.local`, fill in the values, and restart `npm run dev`.
 
 Other commands: `npm run build` (production build to `dist/`), `npm run lint`.

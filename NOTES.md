@@ -31,3 +31,6 @@ One line each time something breaks or Claude Code does something unexpected. Ne
 - Android Chrome is known to repeat the whole phrase so far in each chunk ("milk", "milk eggs", "milk eggs bread"); voice input keeps only the new words. A first version matched part-words, so "cheese" then "cheesecake" became "Cheese" + "cake". It now matches whole words only.
 - In keep-listening mode Chrome can report "no-speech" after a long quiet stretch even when words were heard earlier; voice input now keeps those words instead of showing an error.
 - Confirmed with real speech in Chrome: "milk … eggs … bread" with pauses between items added three separate items. Pause splitting works outside the test sandbox.
+- Weather comes from Open-Meteo (free, no key), refreshed every 15 minutes. Open-Meteo is blocked in Claude Code's sandbox like Google, so tests answered its requests with canned responses, including errors, broken data and no reply.
+- Negative temperatures showed as "- 4°" with a gap: the font's fixed-width digits make a hyphen as wide as a number. A real minus sign (−) fixed it, and also stops -0.3 showing as "-0°".
+- Weather beside the clock made the header too wide for phones, so the clock wrapped to "10:30 / AM" and the page quietly widened. Smaller phone sizes and nowrap fixed it; on a 320px phone the weather moves above the clock.
