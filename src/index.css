@@ -21,6 +21,8 @@
   --gap: 1.5rem;
   /* How much to enlarge the calendar embed's own (small) text. */
   --calendar-zoom: 1;
+  /* Week view packs 7 days in, so it gets less zoom to keep them readable. */
+  --calendar-week-zoom: 1;
 
   /* Tells the browser to draw built-in controls (checkboxes) to match. */
   color-scheme: light;
@@ -189,6 +191,18 @@ body {
   color: var(--accent);
 }
 
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.6rem;
+}
+
+.panel-header .panel-title {
+  margin: 0;
+}
+
 .panel-body {
   flex: 1;
   min-height: 0;
@@ -225,6 +239,43 @@ body {
   min-height: 0;
   overflow: hidden;
   border-radius: 0.5rem;
+}
+
+.calendar[data-view='week'] {
+  --calendar-zoom: var(--calendar-week-zoom);
+}
+
+/* Agenda / Week toggle: two big buttons, the current one filled. */
+.view-toggle {
+  display: flex;
+  flex-shrink: 0;
+  border: 2px solid var(--accent);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.view-toggle-button {
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.view-toggle-button + .view-toggle-button {
+  border-left: 2px solid var(--accent);
+}
+
+.view-toggle-button[aria-pressed='true'] {
+  color: var(--on-accent);
+  background: var(--accent);
 }
 
 /* Render the embed smaller, then scale it up to fill: same area, bigger text. */
@@ -648,6 +699,14 @@ body {
 @media (min-width: 1200px) {
   :root {
     --calendar-zoom: 1.8;
+  }
+}
+
+/* 1080p wall monitor: some zoom for Week too. On smaller laptops the week
+   grid needs every pixel, so it stays at 1. */
+@media (min-width: 1600px) {
+  :root {
+    --calendar-week-zoom: 1.25;
   }
 }
 

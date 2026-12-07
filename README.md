@@ -16,12 +16,13 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 
 - **Header:** today's date, a live clock, and the current temperature (°F) with a weather icon: sun or moon, partly cloudy, cloud, rain, snow, storm or fog.
 - **Calendar:** a Google Calendar embed, enlarged so its text reads from a distance. Shows a demo calendar until a real one is configured (see [Privacy](#privacy)).
+- **Agenda / Week toggle:** two big buttons above the calendar. **Agenda** lists upcoming events, today first. **Week** shows the whole week, with a little less zoom so all seven days fit. The last choice is remembered. Google's embed has no Day view (only Agenda, Week and Month), so Agenda is the "today" view.
 - **Chores:** big tap-anywhere rows with an owner on each chore, a "1 of 4 done" count and a **Reset week** button.
 - **Tonight's dinner:** today's meal from a weekly plan, in large type in a strip above Groceries. Tap it to change it; **Enter** saves, **Escape** cancels. A day with nothing set shows "Nothing planned". Changes are saved per weekday, so a new Tuesday meal sticks for every Tuesday. The sample plan ([`meals.sample.json`](src/data/meals.sample.json)) covers Monday to Friday.
 - **Groceries:** type and press Enter (or **Add**), tap an item to cross it off, **Clear checked** to remove what's bought.
 - **Voice groceries:** tap the mic and say your items with a short pause between each ("milk … eggs … bread"), or with "and" between them. It stops 2 seconds after you finish. It shows what it heard before adding and skips anything already listed. Uses the browser's built-in speech recognition (Chrome, Edge, Safari); hidden where unsupported.
 - **Night mode:** from 8pm to 6am the colors dim to a dark, low-glare theme, calendar included.
-- **Saved in the browser:** chore checks, the grocery list and dinner changes survive a refresh (`localStorage`).
+- **Saved in the browser:** chore checks, the grocery list, dinner changes and the calendar view survive a refresh (`localStorage`).
 - **Works on a phone too:** panels stack and the page scrolls.
 
 ## Stack
