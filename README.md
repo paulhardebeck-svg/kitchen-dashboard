@@ -60,6 +60,8 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 | [#16](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/16) | README: add speech recognition to the Stack section |
 | [#17](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/17) | Current temperature and weather icon in the header, plus a reusable `useWeather` hook |
 | [#18](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/18) | Tonight's dinner strip above Groceries, tap to edit |
+| [#19](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/19) | README: extend this table through #18 |
+| [#20](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/20) | Calendar: Agenda / Week toggle, remembered in `localStorage` |
 
 **Conventions** live in [`CLAUDE.md`](CLAUDE.md), which Claude Code reads every session: plain CSS, one component per file in `src/components`, small commits, no secrets in code.
 
