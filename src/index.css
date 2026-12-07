@@ -563,6 +563,86 @@ body {
   margin-top: auto;
 }
 
+/* Tonight's dinner: a strip above the Groceries panel. */
+.panel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-height: 0;
+  min-width: 0;
+}
+
+.panel-stack > .panel {
+  flex: 1;
+}
+
+.dinner-strip {
+  flex-shrink: 0;
+  background: var(--panel-bg);
+  border: 2px solid var(--accent);
+  border-left-width: 0.5rem;
+  border-radius: var(--radius);
+  transition:
+    background-color 1s,
+    border-color 1s;
+}
+
+.dinner-show {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.5rem var(--gap);
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.dinner-show:active {
+  background: var(--bg);
+}
+
+.dinner-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.dinner-meal {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  /* A long name stops at 2 lines so Groceries keeps its room. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.dinner-meal.empty {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.dinner-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem var(--gap);
+}
+
+.dinner-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
 /* Screen-size overrides. Kept last so they win over the rules above. */
 /* Wall monitor: enlarge the calendar embed's text. */
 @media (min-width: 1200px) {
