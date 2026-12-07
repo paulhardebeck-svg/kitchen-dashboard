@@ -4,7 +4,7 @@ A family dashboard for a wall monitor in the kitchen: calendar, chores and groce
 
 **Live:** https://paulhardebeck-svg.github.io/kitchen-dashboard/
 
-![Kitchen Dashboard in a desktop browser: date and clock across the top, then Calendar, Chores and Groceries panels, with a mic button next to Add](docs/screenshot.png)
+![Kitchen Dashboard in a desktop browser: date, weather and clock across the top, then the Calendar panel with Agenda and Week buttons, the Chores panel, and Tonight's dinner above the Groceries panel](docs/screenshot.png)
 
 ## The problem
 
