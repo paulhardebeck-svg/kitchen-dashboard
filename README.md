@@ -17,10 +17,11 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 - **Header:** today's date, a live clock, and the current temperature (°F) with a weather icon: sun or moon, partly cloudy, cloud, rain, snow, storm or fog.
 - **Calendar:** a Google Calendar embed, enlarged so its text reads from a distance. Shows a demo calendar until a real one is configured (see [Privacy](#privacy)).
 - **Chores:** big tap-anywhere rows with an owner on each chore, a "1 of 4 done" count and a **Reset week** button.
+- **Tonight's dinner:** today's meal from a weekly plan, in large type in a strip above Groceries. Tap it to change it; **Enter** saves, **Escape** cancels. A day with nothing set shows "Nothing planned". Changes are saved per weekday, so a new Tuesday meal sticks for every Tuesday. The sample plan ([`meals.sample.json`](src/data/meals.sample.json)) covers Monday to Friday.
 - **Groceries:** type and press Enter (or **Add**), tap an item to cross it off, **Clear checked** to remove what's bought.
 - **Voice groceries:** tap the mic and say your items with a short pause between each ("milk … eggs … bread"), or with "and" between them. It stops 2 seconds after you finish. It shows what it heard before adding and skips anything already listed. Uses the browser's built-in speech recognition (Chrome, Edge, Safari); hidden where unsupported.
 - **Night mode:** from 8pm to 6am the colors dim to a dark, low-glare theme, calendar included.
-- **Saved in the browser:** chore checks and the grocery list survive a refresh (`localStorage`).
+- **Saved in the browser:** chore checks, the grocery list and dinner changes survive a refresh (`localStorage`).
 - **Works on a phone too:** panels stack and the page scrolls.
 
 ## Stack
@@ -57,6 +58,12 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 
 **Conventions** live in [`CLAUDE.md`](CLAUDE.md), which Claude Code reads every session: plain CSS, one component per file in `src/components`, small commits, no secrets in code.
 
+### Why dinner sits above Groceries
+
+Dinner could go in the header beside the weather, or in a strip above Groceries. Measured on the real layout, the header has only about 290px free between the date and the weather at 1920x1080 (about 210px at 1366x768). That's room for "Homemade pizza", but "Sheet-pan salmon and potatoes" would be cut off or shrunk, which defeats reading it from across the room. The Groceries column has height to spare, and its list already scrolls inside its panel, so a strip there fits without the page scrolling. It also puts tonight's meal next to the list you'd shop for it from.
+
+The cost: on a 1080p screen, Groceries shows about 2½ rows before scrolling instead of 4. Long meal names stop at 2 lines so the strip can't grow further.
+
 ## What broke and how it was fixed
 
 The full running log is in [`NOTES.md`](NOTES.md). The highlights:
@@ -83,7 +90,7 @@ The full running log is in [`NOTES.md`](NOTES.md). The highlights:
 
 **Weather location.** The weather uses `VITE_WEATHER_LAT` and `VITE_WEATHER_LON` (Denver if unset), set the same way as the calendar address. Like any `VITE_` value they're readable in the live site, so use a rounded location: two decimal places is about 1 km. The browser sends those coordinates to Open-Meteo each time it checks the weather.
 
-Chores and groceries never leave the browser. There's no server and no account.
+Chores, groceries and dinner plans never leave the browser. There's no server and no account.
 
 ## Coming in v2
 
