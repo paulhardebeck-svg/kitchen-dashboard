@@ -55,6 +55,10 @@ It's built for three people (Paul, Kate and Peyton) and one wall monitor. It's d
 | [#12](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/12) | Update the README screenshot |
 | [#13](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/13) | Voice groceries: split items on pauses |
 | [#14](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/14) | Log the real-speech check of pause splitting |
+| [#15](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/15) | README: extend this table and add the voice pause-splitting fix |
+| [#16](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/16) | README: add speech recognition to the Stack section |
+| [#17](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/17) | Current temperature and weather icon in the header, plus a reusable `useWeather` hook |
+| [#18](https://github.com/paulhardebeck-svg/kitchen-dashboard/pull/18) | Tonight's dinner strip above Groceries, tap to edit |
 
 **Conventions** live in [`CLAUDE.md`](CLAUDE.md), which Claude Code reads every session: plain CSS, one component per file in `src/components`, small commits, no secrets in code.
 
