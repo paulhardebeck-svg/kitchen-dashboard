@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
-import useLocalStorage from '../hooks/useLocalStorage.js'
 import useSpeechRecognition from '../hooks/useSpeechRecognition.js'
 import MicButton from './MicButton.jsx'
 import VoiceStatus from './VoiceStatus.jsx'
+import KrogerButton from './KrogerButton.jsx'
+import { FEATURES } from '../config/features.js'
+import { EXTRAS } from '../data/extras.js'
 import {
   applyPlan,
   describePlan,
@@ -15,9 +17,8 @@ const REVIEW_MS = 2500
 // How long a result message ("Added Eggs and Bread.") stays up.
 const NOTICE_MS = 4000
 
-export default function GroceryList() {
-  // [{ id, name, checked }], saved across refreshes.
-  const [items, setItems] = useLocalStorage('kitchen-dashboard:groceries', [])
+// `items` / `setItems` live in GroceriesPanel so the header can count them.
+export default function GroceryList({ items, setItems }) {
   // What's typed in the box. Not saved: it's only a draft.
   const [draft, setDraft] = useState('')
   // Voice result waiting to be added: { heard, plan }.
@@ -90,16 +91,22 @@ export default function GroceryList() {
   return (
     <div className="grocery-list">
       <form className="grocery-form" onSubmit={addItem}>
+        <label className="visually-hidden" htmlFor="grocery-input">
+          New grocery item
+        </label>
         <input
+          id="grocery-input"
           type="text"
-          className="grocery-input"
+          className="field grocery-input"
           placeholder="Add item"
-          aria-label="New grocery item"
+          autoComplete="off"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
         />
-        <button type="submit" className="add-button">
-          Add
+        <button type="submit" className="icon-button add-button" aria-label="Add item" title="Add item">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
         </button>
         {/* Hidden entirely where the browser can't do speech (Firefox). */}
         {speech.supported && (
@@ -132,7 +139,8 @@ export default function GroceryList() {
                 aria-pressed={item.checked}
                 onClick={() => toggle(item.id)}
               >
-                {item.name}
+                <span className="grocery-ring" aria-hidden="true" />
+                <span className="grocery-name">{item.name}</span>
               </button>
             </li>
           ))}
@@ -140,6 +148,7 @@ export default function GroceryList() {
       )}
 
       <div className="grocery-footer">
+        {FEATURES.krogerButton && EXTRAS.krogerPreview && <KrogerButton />}
         <button
           type="button"
           className="secondary-button"

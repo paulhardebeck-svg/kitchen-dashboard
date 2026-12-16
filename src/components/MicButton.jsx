@@ -2,7 +2,7 @@ export default function MicButton({ listening, disabled, onClick }) {
   return (
     <button
       type="button"
-      className={listening ? 'mic-button listening' : 'mic-button'}
+      className={listening ? 'icon-button mic-button listening' : 'icon-button mic-button'}
       onClick={onClick}
       disabled={disabled}
       aria-pressed={listening}
@@ -11,7 +11,7 @@ export default function MicButton({ listening, disabled, onClick }) {
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="9" y="3" width="6" height="11" rx="3" />
-        <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" />
+        <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
       </svg>
     </button>
   )
