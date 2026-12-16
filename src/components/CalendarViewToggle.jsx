@@ -1,6 +1,6 @@
-const LABELS = { AGENDA: 'Agenda', WEEK: 'Week' }
+import { CALENDAR_VIEW_LABELS } from '../utils/calendarUrl.js'
 
-// Two big buttons; the pressed one is filled in.
+// Segmented control: Day / Week / Month. The pressed one is filled in.
 export default function CalendarViewToggle({ views, value, onChange }) {
   return (
     <div className="view-toggle" role="group" aria-label="Calendar view">
@@ -12,7 +12,7 @@ export default function CalendarViewToggle({ views, value, onChange }) {
           aria-pressed={view === value}
           onClick={() => onChange(view)}
         >
-          {LABELS[view] ?? view}
+          {CALENDAR_VIEW_LABELS[view] ?? view}
         </button>
       ))}
     </div>
