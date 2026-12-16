@@ -20,7 +20,9 @@ const LON = readCoordinate(import.meta.env.VITE_WEATHER_LON, DEFAULT_LON, 180)
  *
  *   const weather = useWeather()
  *   // null until the first reading arrives, then
- *   // { temperature: 41.3, code: 3, isDay: true, updatedAt: 1765... }
+ *   // { temperature: 41.3, code: 3, isDay: true, high: 48.2, low: 30.1,
+ *   //   updatedAt: 1765... }
+ *   // high/low are today's forecast, or null if the response lacks them.
  *
  * Fetches on mount and every 15 minutes. If a fetch fails (offline, slow,
  * bad response), the last good reading stays; nothing is shown until the
@@ -34,6 +36,7 @@ export default function useWeather(lat = LAT, lon = LON) {
       'https://api.open-meteo.com/v1/forecast' +
       `?latitude=${lat}&longitude=${lon}` +
       '&current=temperature_2m,weather_code,is_day' +
+      '&daily=temperature_2m_max,temperature_2m_min&forecast_days=1' +
       '&temperature_unit=fahrenheit&timezone=auto'
 
     let stopped = false
@@ -46,14 +49,24 @@ export default function useWeather(lat = LAT, lon = LON) {
       try {
         const response = await fetch(url, { signal: controller.signal })
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        const current = (await response.json())?.current
+        const data = await response.json()
+        const current = data?.current
         const temperature = current?.temperature_2m
         const code = current?.weather_code
         if (typeof temperature !== 'number' || typeof code !== 'number') {
           throw new Error('Unexpected response')
         }
+        const high = data?.daily?.temperature_2m_max?.[0]
+        const low = data?.daily?.temperature_2m_min?.[0]
         if (!stopped) {
-          setWeather({ temperature, code, isDay: current.is_day !== 0, updatedAt: Date.now() })
+          setWeather({
+            temperature,
+            code,
+            isDay: current.is_day !== 0,
+            high: typeof high === 'number' ? high : null,
+            low: typeof low === 'number' ? low : null,
+            updatedAt: Date.now(),
+          })
         }
       } catch (error) {
         // Keep the last reading. Aborts are ours (timeout or unmount).
