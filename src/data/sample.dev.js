@@ -83,3 +83,6 @@ export function footerChips(now) {
     { id: 'note', kind: 'note', who: 'kate', text: 'Note from Kate: “Pick up a white shirt for the concert”' },
   ]
 }
+
+// Shows the (not yet wired) "Send list to Kroger cart" button.
+export const krogerPreview = true
