@@ -1,6 +1,6 @@
 [
-  { "id": "feed-cat", "title": "Feed the cat", "owner": "Peyton" },
-  { "id": "trash", "title": "Take out trash", "owner": "Paul" },
-  { "id": "water-garden", "title": "Water garden", "owner": "Paul" },
-  { "id": "dishwasher", "title": "Unload dishwasher", "owner": "Kate" }
+  { "id": "feed-cat", "title": "Feed the cat", "owner": "Peyton", "when": "Morning" },
+  { "id": "trash", "title": "Take out trash", "owner": "Paul", "when": "Tonight" },
+  { "id": "water-garden", "title": "Water garden", "owner": "Paul", "when": "Afternoon" },
+  { "id": "dishwasher", "title": "Unload dishwasher", "owner": "Kate", "when": "After dinner" }
 ]
